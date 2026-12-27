@@ -2,7 +2,6 @@
 import { defineConfig, fontProviders, svgoOptimizer } from "astro/config";
 import { visualizer } from "rollup-plugin-visualizer";
 import tailwindcss from "@tailwindcss/vite";
-import yaml from "@rollup/plugin-yaml";
 
 export default defineConfig({
   build: {
@@ -74,19 +73,17 @@ export default defineConfig({
       directives: [
         "default-src 'none'",
         "base-uri 'self'",
-        "connect-src 'self'",
+        "connect-src 'none'",
         "img-src 'self'",
         "font-src 'self'",
         "form-action 'self'",
         "object-src 'none'",
-        "frame-ancestors 'none'",
         "frame-src https://snowflake.torproject.org https://embed-snowflake.torproject.org",
-        "worker-src 'self'",
       ],
       styleDirective: {
         resources: [
           { resource: "'self'", kind: "element" },
-          { resource: "'unsafe-inline'", kind: "attribute" },
+          { resource: "'none'", kind: "attribute" },
         ],
       },
     },
@@ -97,7 +94,6 @@ export default defineConfig({
   vite: {
     plugins: [
       tailwindcss(),
-      yaml(),
       visualizer({ emitFile: false, filename: "stats.html" }),
     ],
   },

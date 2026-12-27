@@ -190,6 +190,7 @@ vite.config.ts.timestamp-*
 
 .agents/
 .claude/
+.superpowers/
 .github/
 skills-lock.json
 

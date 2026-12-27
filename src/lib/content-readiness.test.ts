@@ -19,12 +19,8 @@ describe("the shipped content", () => {
     expect(blockingIssues().map(formatIssue)).toEqual([]);
   });
 
-  it("still carries its known pre-launch placeholders", () => {
-    const pending = preLaunchIssues();
-    expect(pending.length).toBeGreaterThan(0);
-    expect(new Set(pending.map((i) => i.module))).toEqual(
-      new Set(["projects", "skills"]),
-    );
+  it("has no [placeholder] copy left", () => {
+    expect(preLaunchIssues().map(formatIssue)).toEqual([]);
   });
 });
 
@@ -105,12 +101,6 @@ describe("the rules", () => {
     expect(new Set(auditContent(c).map((i) => i.module))).toEqual(
       new Set(["site", "projects", "skills", "social", "now"]),
     );
-  });
-});
-
-describe.runIf(process.env.LAUNCH_CHECK === "1")("launch gate", () => {
-  it("has no [placeholder] copy left anywhere", () => {
-    expect(preLaunchIssues().map(formatIssue)).toEqual([]);
   });
 });
 

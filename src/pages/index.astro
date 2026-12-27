@@ -106,8 +106,8 @@ import memojiSrc from "../assets/lars_memoji.webp";
         <p>
           I'm <strong>{site.name}</strong>, a Junior System Engineer in{" "}
           <strong>{site.location}</strong>. I build, break, and automate —{" "}
-          <em>Infrastructure as Code</em>,<em>Network Automation</em>, git and
-          CI/CD is for what drives me. Hire me ;)
+          <em>Infrastructure as Code</em>, <em>Network Automation</em>, git and
+          CI/CD are what drive me. Hire me ;)
         </p>
         <p>
           I work quietly. I document what I do. Source on{" "}
@@ -629,5 +629,20 @@ import memojiSrc from "../assets/lars_memoji.webp";
     color: var(--text-faint);
     max-width: 52ch;
     text-wrap: pretty;
+  }
+
+  /* global.css stops every animation here, and these start hidden until their
+     animation runs. Show the end state instead. These rules must stay last. */
+  @media (prefers-reduced-motion: reduce) {
+    .boot p,
+    .hero-callsign,
+    .hero-lede,
+    .hero-cta {
+      opacity: 1;
+    }
+    .typed,
+    .typed2 {
+      width: auto;
+    }
   }
 </style>

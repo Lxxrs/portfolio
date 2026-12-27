@@ -6,10 +6,9 @@
    checked by adding it to `auditContent()` below — the rules come free.
 
    Two severities, because they answer different questions:
-     · "blocking"  — broken now. The test suite fails on these.
-     · "pre-launch" — deliberate work-in-progress ([placeholder] copy).
-       Reported and counted, but not failing: the maintainer has these
-       tracked. Run `pnpm run check:launch` to treat them as blocking.
+     · "blocking"  — broken now.
+     · "pre-launch" — work in progress ([placeholder] copy).
+   The test suite fails on both, so neither can be published.
    ════════════════════════════════════════════════════════════════════ */
 
 import { now, type NowEntry } from "../data/now.ts";

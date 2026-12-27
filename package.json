@@ -8,32 +8,30 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "check": "astro check",
+    "check": "prettier . --check && astro check && vitest run",
     "format": "prettier . --write",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check:launch": "LAUNCH_CHECK=1 vitest run",
+    "release": "node scripts/release.ts",
     "postinstall": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
-    "@astrojs/ts-plugin": "latest",
-    "@emnapi/runtime": "latest",
-    "astro": "latest"
+    "@astrojs/ts-plugin": "1.11.1",
+    "astro": "7.5.2"
   },
   "devDependencies": {
-    "@astrojs/check": "latest",
-    "@rollup/plugin-yaml": "latest",
-    "@tailwindcss/vite": "latest",
-    "@types/node": "latest",
-    "happy-dom": "latest",
-    "prettier": "latest",
-    "prettier-plugin-astro": "latest",
-    "prettier-plugin-tailwindcss": "latest",
-    "rollup-plugin-visualizer": "latest",
-    "sharp": "latest",
-    "tailwindcss": "latest",
-    "typescript": "6",
-    "vitest": "latest"
+    "@astrojs/check": "0.9.12",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "26.6.12",
+    "happy-dom": "21.0.4",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "rollup-plugin-visualizer": "7.3.0",
+    "sharp": "0.35.6",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
   },
-  "packageManager": "pnpm@12.18.0"
+  "packageManager": "pnpm@12.30.1"
 }
