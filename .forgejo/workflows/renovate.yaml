@@ -4,6 +4,9 @@
 # merges. What it may do is configured in renovate.json; why it works this way
 # is in adr/0001-renovate-on-codeberg.md.
 #
+# It uses Codeberg's runner, not my own: a weekly job can wait, and the bot's
+# token stays off my server (adr/0003-own-runner.md).
+#
 # Secrets (repo settings > Actions > Secrets):
 #   RENOVATE_TOKEN  Codeberg token of the bot account. Permissions: repository
 #                   and issue read and write, user and organization read.
@@ -25,7 +28,7 @@ concurrency:
 
 jobs:
   renovate:
-    runs-on: forgejo-runner
+    runs-on: codeberg-medium-lazy
     container:
       image: ghcr.io/renovatebot/renovate:45.43.1
     steps:
