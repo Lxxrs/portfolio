@@ -25,7 +25,7 @@ concurrency:
 
 jobs:
   renovate:
-    runs-on: tiny-lazy
+    runs-on: forgejo-runner
     container:
       image: ghcr.io/renovatebot/renovate:45.43.1
     steps:
