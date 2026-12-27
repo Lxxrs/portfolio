@@ -1,0 +1,39 @@
+# .forgejo/workflows/renovate.yaml
+#
+# Looks for dependency updates once a week and opens pull requests. It never
+# merges. What it may do is configured in renovate.json; why it works this way
+# is in adr/0001-renovate-on-codeberg.md.
+#
+# Secrets (repo settings > Actions > Secrets):
+#   RENOVATE_TOKEN  Codeberg token of the bot account. Permissions: repository
+#                   and issue read and write, user and organization read.
+#   GH_TOKEN        github.com token without any permissions. Only used to fetch
+#                   release notes. Forgejo refuses names starting with GITHUB_.
+#
+# If Renovate goes quiet, check in the Actions tab that this workflow is still
+# enabled: starting it by hand works even while its schedule is turned off.
+
+name: Renovate
+
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: renovate
+
+jobs:
+  renovate:
+    runs-on: codeberg-medium-lazy
+    container:
+      image: ghcr.io/renovatebot/renovate:45.43.1
+    steps:
+      - name: renovate
+        run: renovate
+        env:
+          RENOVATE_PLATFORM: forgejo
+          RENOVATE_ENDPOINT: https://codeberg.org
+          RENOVATE_REPOSITORIES: Lxrs/portfolio
+          RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
+          RENOVATE_GITHUB_COM_TOKEN: ${{ secrets.GH_TOKEN }}
