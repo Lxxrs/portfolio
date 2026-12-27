@@ -1,0 +1,11 @@
+# Allowed list: https://docs.codeberg.org/codeberg-pages/advanced-usage/
+# _headers
+/*
+    # Do not pass your website address to the links user follows
+    Referrer-Policy: no-referrer
+    # Disallow embedding your website and impersonating as you
+    X-Frame-Options: DENY
+    # Flag unsafe HTTP requests and force HTTPS
+    Content-Security-Policy: upgrade-insecure-requests; frame-ancestors 'none'
+    # Turn off camera, location and microphone
+    Permissions-Policy: camera=(), geolocation=(), microphone=()
