@@ -7,6 +7,7 @@ what follows from it. They answer "why is it like this?" months later.
 | ---- | ----------------------------------------------------------------------------- | -------- |
 | 0001 | [Update dependencies with Renovate on Codeberg](0001-renovate-on-codeberg.md) | Accepted |
 | 0002 | [Release by date with git-cliff](0002-date-based-releases.md)                 | Accepted |
+| 0003 | [Check and publish on my own runner](0003-own-runner.md)                      | Accepted |
 
 ## When to write one
 

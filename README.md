@@ -45,6 +45,8 @@ Everything editable lives in `src/data/`:
   publishes `dist/` to Codeberg Pages. If a check fails, nothing is published.
 - **Every Monday** → `renovate.yaml` looks for updates and opens pull requests.
 
+The first two run on [my own runner](#the-runner), Renovate on one of Codeberg's.
+
 Response headers are set in `public/_headers`. Codeberg Pages allows only a few,
 and silently drops all of them if one isn't allowed, so a test guards that file.
 
@@ -79,7 +81,9 @@ update. New releases wait 7 days first. Security fixes don't: they are marked
    `git fetch`, `git switch <branch>`, `pnpm install`, `pnpm build`,
    `pnpm preview`, and click through the site.
 4. **After merging,** open [larmart.de](https://larmart.de) once it is deployed.
-   That can take a while, because the runners wait for spare capacity.
+   That takes about a minute.
+
+Check or deploy stuck on "Waiting"? Then [the runner](#the-runner) is probably off.
 
 Release notes missing? The GitHub token has probably expired, see
 [the dates to remember](#dates-to-remember).
@@ -163,6 +167,23 @@ Changed your mind before pushing? `git tag -d <version>`, then
 The changelog is written from commit messages, so they follow
 [Conventional Commits](https://www.conventionalcommits.org/):
 `type(scope): what changed`, for example `fix(content): correct a typo`.
+
+### The runner
+
+Checks and deploys run on my own server, under the label `forgejo-runner`. Why, and
+what it has to look like, is in [decision 0003](adr/0003-own-runner.md).
+
+- **Is it online?** See the
+  [runner settings](https://codeberg.org/user/settings/actions/runners) on Codeberg.
+- **It was off?** Waiting jobs start once it is back. Forgejo cancels jobs that
+  have waited for a day; run those again from the
+  [Actions tab](https://codeberg.org/Lxrs/portfolio/actions).
+- **It stays off for longer?** Change `runs-on` in `check.yaml` and `publish.yaml`
+  to `codeberg-small`. Leave out `-lazy`: those runners are slow to start on
+  purpose.
+- **A pull request from a stranger?** Forgejo asks before running it. Read the
+  changes first, workflow files included, and choose "Approve once", never
+  "Approve always".
 
 ### Undoing a bad deploy
 
