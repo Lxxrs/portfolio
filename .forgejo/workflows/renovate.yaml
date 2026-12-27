@@ -25,7 +25,7 @@ concurrency:
 
 jobs:
   renovate:
-    runs-on: codeberg-medium-lazy
+    runs-on: tiny-lazy
     container:
       image: ghcr.io/renovatebot/renovate:45.43.1
     steps:

@@ -12,7 +12,7 @@ on:
 
 jobs:
   publish:
-    runs-on: codeberg-tiny-lazy
+    runs-on: tiny-lazy
     steps:
       - name: checkout repo
         uses: https://data.forgejo.org/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
