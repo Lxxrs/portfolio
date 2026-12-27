@@ -2,7 +2,6 @@
 import { defineConfig, fontProviders, svgoOptimizer } from "astro/config";
 import { visualizer } from "rollup-plugin-visualizer";
 import tailwindcss from "@tailwindcss/vite";
-import yaml from "@rollup/plugin-yaml";
 
 export default defineConfig({
   build: {
@@ -97,7 +96,6 @@ export default defineConfig({
   vite: {
     plugins: [
       tailwindcss(),
-      yaml(),
       visualizer({ emitFile: false, filename: "stats.html" }),
     ],
   },
