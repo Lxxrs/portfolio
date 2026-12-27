@@ -1,4 +1,8 @@
 # .forgejo/workflows/publish.yaml
+#
+# Runs on every push to `main`: the same checks as check.yaml, then the deploy.
+# A failing check stops the job before anything is published. Why the run steps
+# get empty tokens is explained in check.yaml.
 
 name: Publish
 
@@ -11,25 +15,45 @@ jobs:
     runs-on: codeberg-tiny-lazy
     steps:
       - name: checkout repo
-        uses: actions/checkout@v7
+        uses: https://data.forgejo.org/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
+      - name: setup node
+        uses: https://data.forgejo.org/actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+
+      # The pnpm version comes from `packageManager` in package.json.
       - name: setup pnpm & install deps
+        env:
+          FORGEJO_TOKEN: ""
+          GITHUB_TOKEN: ""
+          ACTIONS_RUNTIME_TOKEN: ""
         run: |
-          corepack enable
+          npm install --global "$(node -p 'require("./package.json").packageManager.split("+")[0]')"
           pnpm install --frozen-lockfile
 
-      - name: format
-        run: pnpm format
+      - name: check
+        env:
+          FORGEJO_TOKEN: ""
+          GITHUB_TOKEN: ""
+          ACTIONS_RUNTIME_TOKEN: ""
+        run: pnpm check
 
-      - name: check & build
+      - name: build
+        env:
+          FORGEJO_TOKEN: ""
+          GITHUB_TOKEN: ""
+          ACTIONS_RUNTIME_TOKEN: ""
         run: |
           export BUILD_DATE="$(git log -1 --format=%cs)"
           export CI_COMMIT_SHA="${{ forge.sha }}"
           echo "building ${{ forge.sha }} dated $BUILD_DATE"
-          pnpm build
+          pnpm exec astro build
 
       - name: publish to larmart.de
-        uses: actions/git-pages@v2
+        uses: https://data.forgejo.org/actions/git-pages@2b24bbb7ff943d3c8fe1df91326adec66daea6dd # v2.2.0
         with:
           site: https://larmart.de/
           server: codeberg.page #(only needed on first run, if no TLS certicifate is present)
@@ -37,7 +61,7 @@ jobs:
           source: dist/
 
       - name: publish to www.larmart.de
-        uses: actions/git-pages@v2
+        uses: https://data.forgejo.org/actions/git-pages@2b24bbb7ff943d3c8fe1df91326adec66daea6dd # v2.2.0
         with:
           site: https://www.larmart.de/
           server: codeberg.page #(only needed on first run, if no TLS certicifate is present)
