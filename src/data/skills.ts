@@ -73,7 +73,7 @@ export const skillGroups: SkillGroup[] = [
     hint: "knowing before the phone rings",
     children: [
       node("Uptime Kuma", "prod"),
-      node("Prometheus Exporter (node / pf / nginx", "familiar"),
+      node("Prometheus Exporter (node / pf / nginx)", "familiar"),
       node("Prometheus", "learning"),
       node("Grafana", "learning"),
     ],
