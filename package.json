@@ -12,7 +12,7 @@
     "format": "prettier . --write",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check:launch": "LAUNCH_CHECK=1 vitest run",
+    "release": "node scripts/release.ts",
     "postinstall": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
