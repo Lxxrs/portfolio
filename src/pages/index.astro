@@ -630,4 +630,19 @@ import memojiSrc from "../assets/lars_memoji.webp";
     max-width: 52ch;
     text-wrap: pretty;
   }
+
+  /* global.css stops every animation here, and these start hidden until their
+     animation runs. Show the end state instead. These rules must stay last. */
+  @media (prefers-reduced-motion: reduce) {
+    .boot p,
+    .hero-callsign,
+    .hero-lede,
+    .hero-cta {
+      opacity: 1;
+    }
+    .typed,
+    .typed2 {
+      width: auto;
+    }
+  }
 </style>
