@@ -37,6 +37,6 @@ jobs:
         env:
           RENOVATE_PLATFORM: forgejo
           RENOVATE_ENDPOINT: https://codeberg.org
-          RENOVATE_REPOSITORIES: Lxrs/portfolio,Lxrs/nix-config
+          RENOVATE_REPOSITORIES: Lxrs/portfolio
           RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
           RENOVATE_GITHUB_COM_TOKEN: ${{ secrets.GH_TOKEN }}
