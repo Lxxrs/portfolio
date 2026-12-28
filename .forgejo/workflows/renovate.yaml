@@ -30,7 +30,7 @@ jobs:
   renovate:
     runs-on: forgejo-runner
     container:
-      image: ghcr.io/renovatebot/renovate:45.44.5@sha512-pg8S6YrEwtieS8DqWvgpm4kvOdfTgk/jztgrWobD7kvvbC7PlCJaND34rd3P7EKw/e8IFcERlQKARTLk+HBFpA==
+      image: docker.io/renovate/renovate:45.44.5
     steps:
       - name: renovate
         run: renovate
